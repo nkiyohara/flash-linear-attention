@@ -2,6 +2,8 @@
 
 [Interdomain Attention, §3.2](https://arxiv.org/abs/2605.24330) keeps a pair of complex memories per KV head. Both follow the same diagonal S4D transition. A dense readout mixes the modes separately for each query head.
 
+[InterdomainAttention](../../layers/interdomain_attn.py) handles projections, optional Q/K convolutions, rotary positions, normalization, S4D discretization and the decoding cache.
+
 ## Recurrence
 
 For query head $h$ in KV group $g = \lfloor h / (H / H_{kv}) \rfloor$, let $\lambda_g = \exp(\ell_g)$ with $\operatorname{Re}(\ell_g) < 0$. Folding the input response into the columns of $\tilde C_h = C_h \operatorname{diag}(\bar B_g)$ lets both memories store unscaled inputs.
